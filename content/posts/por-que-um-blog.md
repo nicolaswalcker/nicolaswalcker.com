@@ -1,10 +1,11 @@
 ---
 title: Por que um "blog"?
 description: Por que um blog, por que um portfolio, por que?
-date: 09-04-2024 00:14:00
+date: 2024-09-04T03:14:00.000Z
+draft: false
 ---
 
-Acho que a primeira pergunta quando a gente ta fazendo um blog nosso, é o _por que_ estar fazendo isso.
+Acho que a primeira pergunta quando a gente ta fazendo um blog nosso, é o *por que* estar fazendo isso.
 Temos tantos serviços melhores por aí, tem o [dev.to](), tem o [medium](), tem o [hashnode]() e por aí vai.
 Acho que nos animamos quando fazemos as coisas para nós mesmos, seja um site bem simples como esse aqui ou um projeto mais complexo.
 
@@ -12,7 +13,7 @@ Vou discorrer alguns pontos que me fizeram dedicar algumas horas das minhas noit
 
 ## Aprendizado
 
-A primeira coisa que vem a cabeça é o aprendizado. Mas aí você se pergunta, _"não seria mais interessante utilizar um serviço já consolidado e ter mais tempo fazer um projeto mais complexo e útil?"_.
+A primeira coisa que vem a cabeça é o aprendizado. Mas aí você se pergunta, *"não seria mais interessante utilizar um serviço já consolidado e ter mais tempo fazer um projeto mais complexo e útil?"*.
 Muitas das vezes a resposta é sim, mas sempre vivemos com esse alarmismo de que temos que fazer algo de útil, algo que tenha que agregar um valor direto para a sua carreira. Mas as coisas não são assim, as vezes fazemos as coisas porque queremos e gostamos.
 
 #### Aprendizado técnico

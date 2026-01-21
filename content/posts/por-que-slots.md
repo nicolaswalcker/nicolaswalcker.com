@@ -1,8 +1,10 @@
 ---
 title: Por que slots?
 description: Neste texto nós vamos falar entender um pouco sobre como slots podem contribuir para a criação de componentes mais genéricos e escaláveis.
-date: 11-11-2024 09:50:00
+date: 2024-11-11T12:50:00.000Z
+draft: false
 ---
+
 ## O problema
 
 No desenvolvimento web moderno, a criação de interfaces teve um grande avanço com relação a organização e desenvolvimento das nossas aplicações. Um desses avanços e talvez um dos mais conhecidos é a famosa componentização.
@@ -17,10 +19,10 @@ Antes de tudo, vou colocar um exemplo aqui para poder elucidar um pouco.
 #### Um simples botão
 
 ::highlight
-Obs.: _Todos os componentes e exemplos utilizados aqui serão desenvolvidos em **Vue** juntamente com **tailwindcss**._
+Obs.: *Todos os componentes e exemplos utilizados aqui serão desenvolvidos em* ***Vue*** *juntamente com* ***tailwindcss***\*.\*
 ::
 
-Temos que desenvolver um componente de botão. Este botão pode ter um _ícone_, _variantes_, _texto_ e _posicionamento do icone_.
+Temos que desenvolver um componente de botão. Este botão pode ter um *ícone*, *variantes*, *texto* e *posicionamento do icone*.
 Aqui está nosso botão, apenas com props.:
 
 ```vue
@@ -55,11 +57,11 @@ const variants = computed(() => {
 
 Analisando um pouco esse componente, vemos que existe um ícone dentro dele. Vamos supor que em um belo dia, você precise entregar este mesmo botão em uma tela, entretanto o ícone que você precisa adicionar ao botão não está incluso na biblioteca adotada pela empresa. Você como um bom desenvolvedor, vai conversar com o time de design, alinhar algumas coisas e por fim, ainda vai precisar de utilizar este ícone.
 Triste, você abre o seu arquivo de botão, adiciona uma outra condição para este ícone desconhecido.
-Uma semana depois, você precisa adicionar um estado de _loading_ neste botão. Nisso você precisa adicionar uma outra prop _loading_, fazer alterações estruturais no componente, adicionar novos estilos e seu componente já se tornou um item com várias props, várias condições dentro dele com vários propósitos diferentes.
+Uma semana depois, você precisa adicionar um estado de *loading* neste botão. Nisso você precisa adicionar uma outra prop *loading*, fazer alterações estruturais no componente, adicionar novos estilos e seu componente já se tornou um item com várias props, várias condições dentro dele com vários propósitos diferentes.
 
 ## Como podemos resolver isso?
 
-Uma das maneiras de resolver esse problema é utilizar _slots_ ou _children_ pra quem é do **react**.
+Uma das maneiras de resolver esse problema é utilizar *slots* ou *children* pra quem é do **react**.
 Com eles, podemos eliminar quase todas as props que temos no botão acima.
 Vamos ver este exemplo.
 
@@ -102,8 +104,8 @@ Aplicando este botão, teríamos o seguinte código:
 </Button>
 ```
 
-Perceba que a única prop que sobrou foi a de _variant_, o resto conseguimos eliminar todas.
-Se você quiser forçar mais um pouco e adicionar um _loading_, você consegue.
+Perceba que a única prop que sobrou foi a de *variant*, o resto conseguimos eliminar todas.
+Se você quiser forçar mais um pouco e adicionar um *loading*, você consegue.
 
 ```vue
 <Button variant="secondary">
@@ -124,6 +126,6 @@ Podemos ver que temos um controle muito maior sobre o que está dentro do nosso 
 
 ## Conclusão
 
-Não vamos eliminar o uso de _props_, ainda precisamos delas, porém podemos evitar esse acoplamento desnecessário de componentes que **precisam** ser genéricos. Os _slots_ contribuem muito para esses casos onde sabemos que esse componente pode vir sofrer alguma alteração ou seu conteúdo não está bem definido com o time de design.
+Não vamos eliminar o uso de *props*, ainda precisamos delas, porém podemos evitar esse acoplamento desnecessário de componentes que **precisam** ser genéricos. Os *slots* contribuem muito para esses casos onde sabemos que esse componente pode vir sofrer alguma alteração ou seu conteúdo não está bem definido com o time de design.
 
 Tirei uns minutinhos para escrever isso depois que vi essa postagem [aqui](https://bsky.app/profile/lixeletto.bsky.social/post/3lae6fi5pmh2n).

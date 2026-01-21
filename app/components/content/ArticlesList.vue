@@ -1,10 +1,12 @@
 <script lang="ts" setup>
-const { data: posts } = await useAsyncData('blogs', () =>
-  queryCollection('posts').where('draft', 'IS NULL', false).order('date', 'DESC').all())
+const { data: posts } = await useAsyncData('blogs', async () => {
+  const allPosts = await queryCollection('posts').order('date', 'DESC').all()
+  return allPosts.filter(post => post.draft !== true)
+})
 if (!posts.value) {
   throw createError({
     statusCode: 404,
-    statusMessage: 'blogs posts not found',
+    statusMessage: 'Postagens não encontradas',
     fatal: true,
   })
 }

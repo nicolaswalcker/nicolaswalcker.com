@@ -11,7 +11,17 @@ export default defineNuxtConfig({
     '@nuxt/fonts',
     '@nuxt/icon',
     '@nuxtjs/seo',
+    'nuxt-studio',
   ],
+  studio: {
+    repository: {
+      provider: 'github',
+      owner: 'nicolaswalcker',
+      repo: 'nicolaswalcker.com',
+      branch: 'main',
+    },
+    route: '/admin',
+  },
   vite: {
     plugins: [
       tailwindcss(),
@@ -19,6 +29,9 @@ export default defineNuxtConfig({
   },
   theme: 'light',
   content: {
+    experimental: {
+      sqliteConnector: 'native',
+    },
     build: {
       markdown: {
         highlight: {
@@ -53,5 +66,11 @@ export default defineNuxtConfig({
         path: '/fonts/Zodiak-Bold.ttf',
       },
     ],
+  },
+  nitro: {
+    prerender: {
+      routes: ['/'],
+      crawlLinks: true,
+    },
   },
 })
