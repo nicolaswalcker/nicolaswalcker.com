@@ -15,3 +15,7 @@ body,
 .prose pre {
   @apply bg-amber-100/35 border border-amber-200/40;
 }
+
+.prose .hljs {
+  @apply bg-transparent p-0;
+}
