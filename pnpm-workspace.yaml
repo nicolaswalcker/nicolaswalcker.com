@@ -1,6 +1,6 @@
+minimumReleaseAgeExcludePrune: true
+trustPolicy: no-downgrade
 shellEmulator: true
 
-trustPolicy: no-downgrade
-
-onlyBuiltDependencies:
-  - better-sqlite3
+allowBuilds:
+  esbuild: true

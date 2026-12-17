@@ -5,44 +5,26 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
-  css: ['./app/assets/css/main.css'],
+  css: ['highlight.js/styles/atom-one-light.css', '~/assets/css/main.css'],
   modules: [
-    '@nuxt/content',
     '@nuxt/fonts',
     '@nuxt/icon',
     '@nuxtjs/seo',
-    'nuxt-studio',
   ],
-  studio: {
-    repository: {
-      provider: 'github',
-      owner: 'nicolaswalcker',
-      repo: 'nicolaswalcker.com',
-      branch: 'main',
-    },
-    route: '/admin',
-  },
   vite: {
     plugins: [
       tailwindcss(),
     ],
   },
-  theme: 'light',
-  content: {
-    experimental: {
-      sqliteConnector: 'native',
-    },
-    build: {
-      markdown: {
-        highlight: {
-          theme: 'one-light',
-        },
-      },
-    },
-  },
   runtimeConfig: {
     public: {
       siteUrl: process.env.SITE_URL,
+    },
+    adminPassword: process.env.NUXT_ADMIN_PASSWORD,
+    sessionPassword: process.env.NUXT_SESSION_PASSWORD,
+    turso: {
+      url: process.env.NUXT_TURSO_DB_URL,
+      authToken: process.env.NUXT_TURSO_DB_TOKEN,
     },
   },
   site: {
@@ -50,27 +32,20 @@ export default defineNuxtConfig({
     name: 'nicolaswalcker.com',
     defaultLocale: 'pt-BR',
   },
-  ogImage: {
-    componentOptions: {
-      global: true,
-    },
-    fonts: [
+  fonts: {
+    families: [
       {
         name: 'Zodiak',
-        weight: '400',
-        path: '/fonts/Zodiak-Regular.ttf',
+        src: '/fonts/Zodiak-Regular.ttf',
+        weight: 400,
+        global: true,
       },
       {
         name: 'Zodiak',
-        weight: '700',
-        path: '/fonts/Zodiak-Bold.ttf',
+        src: '/fonts/Zodiak-Bold.ttf',
+        weight: 700,
+        global: true,
       },
     ],
-  },
-  nitro: {
-    prerender: {
-      routes: ['/'],
-      crawlLinks: true,
-    },
   },
 })

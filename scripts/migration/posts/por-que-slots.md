@@ -35,7 +35,9 @@ const props = defineProps<{
 }>()
 
 const iconPosition = computed(() => {
-  return props.iconPosition === 'left' ? 'flex-row' : 'flex-row-reverse'
+  return props.iconPosition === 'left'
+    ? 'flex-row'
+    : 'flex-row-reverse'
 })
 
 const variants = computed(() => {
