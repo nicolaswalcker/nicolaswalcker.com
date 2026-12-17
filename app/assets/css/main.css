@@ -17,5 +17,5 @@ body,
 }
 
 .prose .hljs {
-  @apply bg-transparent p-0;
+  @apply bg-transparent px-4 py-3;
 }

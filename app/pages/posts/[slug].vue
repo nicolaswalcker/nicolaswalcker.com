@@ -49,5 +49,8 @@ useSeoMeta({
       </div>
     </header>
     <article class="prose" v-html="post?.html" />
+    <footer class="mt-10">
+      <LikeButton :slug="post?.slug ?? ''" />
+    </footer>
   </main>
 </template>

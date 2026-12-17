@@ -15,6 +15,7 @@
     "migrate:posts": "tsx scripts/migrate-posts.ts"
   },
   "dependencies": {
+    "@fingerprintjs/fingerprintjs": "^5.3.0",
     "@libsql/client": "^0.18.0",
     "@nuxt/fonts": "1.2.2",
     "@nuxt/icon": "2.6.5",
