@@ -1,25 +1,38 @@
 <script lang="ts" setup>
 const config = useRuntimeConfig()
-const links = ref([
+
+interface SocialLink {
+  href: string
+  icon: string
+  label: string
+  external?: boolean
+}
+
+const links = ref<SocialLink[]>([
   {
     href: 'https://www.instagram.com/nicaaaaoo/',
     icon: 'lucide:instagram',
+    label: 'Instagram',
   },
   {
     href: 'https://bsky.app/profile/nicolaswalcker.com',
     icon: 'tabler:brand-bluesky',
+    label: 'Bluesky',
   },
   {
     href: 'https://www.linkedin.com/in/nicolas-walcker/',
     icon: 'lucide:linkedin',
+    label: 'LinkedIn',
   },
   {
     href: 'https://github.com/nicolaswalcker',
     icon: 'lucide:github',
+    label: 'GitHub',
   },
   {
     href: `${config.public.siteUrl}/rss.xml`,
     icon: 'lucide:rss',
+    label: 'Feed RSS',
     external: false,
   },
 ])
@@ -41,9 +54,9 @@ const links = ref([
       <slot />
     </main>
     <footer class="flex w-full items-center justify-start py-3">
-      <div class="flex items-center gap-2">
-        <SocialButton v-for="link in links" :key="link.href" :external="link.external" :href="link.href" :icon="link.icon" />
-      </div>
+      <nav aria-label="Redes sociais" class="flex items-center gap-2">
+        <SocialButton v-for="link in links" :key="link.href" :external="link.external" :href="link.href" :icon="link.icon" :label="link.label" />
+      </nav>
     </footer>
   </div>
 </template>
