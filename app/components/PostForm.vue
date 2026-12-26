@@ -24,10 +24,15 @@ function toLocalInput(iso?: string | null) {
 const title = ref(props.post?.title ?? '')
 const slug = ref(props.post?.slug ?? '')
 const description = ref(props.post?.description ?? '')
-const dateInput = ref(toLocalInput(props.post?.date) || toLocalInput())
+const dateInput = ref('')
 const content = ref(props.post?.content ?? '')
 const draft = ref(props.post?.draft ?? true)
 const author = ref(props.post?.author ?? '')
+
+// preenchido no cliente para evitar divergência de fuso entre SSR e hidratação
+onMounted(() => {
+  dateInput.value = toLocalInput(props.post?.date) || toLocalInput()
+})
 
 const saving = ref(false)
 const saved = ref(false)
@@ -88,20 +93,20 @@ async function save() {
       <input
         v-model="title"
         type="text"
-        class="rounded border border-amber-200/50 bg-white px-3 py-2 outline-none focus:border-amber-400"
+        class="rounded border border-line bg-surface px-3 py-2 text-fg placeholder:text-muted outline-none focus:border-accent"
         required
       >
     </label>
 
     <label class="flex flex-col gap-1">
-      <span class="text-sm font-bold">Slug <span class="font-normal text-gray-400">(automático se vazio)</span></span>
+      <span class="text-sm font-bold">Slug <span class="font-normal text-muted">(automático se vazio)</span></span>
       <div class="flex items-center gap-2">
-        <span class="text-sm text-gray-400">/posts/</span>
+        <span class="text-sm text-muted">/posts/</span>
         <input
           v-model="slug"
           type="text"
           :placeholder="autoSlug"
-          class="w-full rounded border border-amber-200/50 bg-white px-3 py-2 outline-none focus:border-amber-400"
+          class="w-full rounded border border-line bg-surface px-3 py-2 text-fg placeholder:text-muted outline-none focus:border-accent"
         >
       </div>
     </label>
@@ -111,7 +116,7 @@ async function save() {
       <input
         v-model="description"
         type="text"
-        class="rounded border border-amber-200/50 bg-white px-3 py-2 outline-none focus:border-amber-400"
+        class="rounded border border-line bg-surface px-3 py-2 text-fg placeholder:text-muted outline-none focus:border-accent"
         required
       >
     </label>
@@ -122,15 +127,15 @@ async function save() {
         <input
           v-model="dateInput"
           type="datetime-local"
-          class="rounded border border-amber-200/50 bg-white px-3 py-2 outline-none focus:border-amber-400"
+          class="rounded border border-line bg-surface px-3 py-2 text-fg placeholder:text-muted outline-none focus:border-accent"
         >
       </label>
       <label class="flex flex-1 flex-col gap-1">
-        <span class="text-sm font-bold">Autor <span class="font-normal text-gray-400">(opcional)</span></span>
+        <span class="text-sm font-bold">Autor <span class="font-normal text-muted">(opcional)</span></span>
         <input
           v-model="author"
           type="text"
-          class="rounded border border-amber-200/50 bg-white px-3 py-2 outline-none focus:border-amber-400"
+          class="rounded border border-line bg-surface px-3 py-2 text-fg placeholder:text-muted outline-none focus:border-accent"
         >
       </label>
     </div>
@@ -140,7 +145,7 @@ async function save() {
       <textarea
         v-model="content"
         rows="18"
-        class="w-full rounded border border-amber-200/50 bg-white px-3 py-2 font-mono text-sm outline-none focus:border-amber-400"
+        class="w-full rounded border border-line bg-surface px-3 py-2 font-mono text-sm text-fg placeholder:text-muted outline-none focus:border-accent"
         placeholder="Escreva seu post em Markdown. Use :::highlight ... ::: para destques."
         required
       />
@@ -148,23 +153,23 @@ async function save() {
 
     <div class="flex items-center gap-4">
       <label class="flex items-center gap-2 text-sm">
-        <input v-model="draft" type="checkbox" class="size-4 accent-amber-400">
+        <input v-model="draft" type="checkbox" class="size-4 accent-[var(--accent)]">
         Salvar como rascunho
       </label>
 
       <button
         type="submit"
         :disabled="saving"
-        class="ml-auto rounded bg-amber-200 px-5 py-2 font-bold text-amber-900 transition-colors hover:bg-amber-300 disabled:cursor-not-allowed disabled:opacity-50"
+        class="ml-auto rounded bg-accent px-5 py-2 font-bold text-on-accent transition-opacity hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-50"
       >
         {{ saving ? 'Salvando...' : (post ? 'Salvar alterações' : 'Criar post') }}
       </button>
     </div>
 
-    <p v-if="error" class="text-sm text-red-600">
+    <p v-if="error" class="text-sm text-err">
       {{ error }}
     </p>
-    <p v-else-if="saved" class="text-sm text-green-700">
+    <p v-else-if="saved" class="text-sm text-ok">
       Salvo com sucesso!
     </p>
   </form>

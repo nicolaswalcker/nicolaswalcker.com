@@ -33,7 +33,7 @@ async function submit() {
 </script>
 
 <template>
-  <main class="prose">
+  <div class="prose py-10">
     <h1 class="text-2xl font-bold">
       Entrar
     </h1>
@@ -44,20 +44,20 @@ async function submit() {
           v-model="password"
           type="password"
           autocomplete="current-password"
-          class="rounded border border-amber-200/50 bg-white px-3 py-2 outline-none focus:border-amber-400"
+          class="rounded border border-line bg-surface px-3 py-2 text-fg placeholder:text-muted outline-none focus:border-accent"
           placeholder="Sua senha"
         >
       </label>
-      <p v-if="error" class="text-sm text-red-600">
+      <p v-if="error" class="text-sm text-err">
         {{ error }}
       </p>
       <button
         type="submit"
         :disabled="loading || !password"
-        class="rounded bg-amber-200 px-4 py-2 font-bold text-amber-900 transition-colors hover:bg-amber-300 disabled:cursor-not-allowed disabled:opacity-50"
+        class="rounded bg-accent px-4 py-2 font-bold text-on-accent transition-opacity hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-50"
       >
         {{ loading ? 'Entrando...' : 'Entrar' }}
       </button>
     </form>
-  </main>
+  </div>
 </template>

@@ -43,7 +43,7 @@ async function logout() {
 </script>
 
 <template>
-  <main class="not-prose flex flex-col gap-6">
+  <div class="not-prose flex flex-col gap-6 py-10">
     <header class="flex items-center justify-between">
       <h1 class="text-2xl font-bold">
         Meus posts
@@ -51,12 +51,12 @@ async function logout() {
       <div class="flex items-center gap-2">
         <NuxtLink
           to="/admin/posts/new"
-          class="rounded bg-amber-200 px-4 py-2 text-sm font-bold text-amber-900 transition-colors hover:bg-amber-300"
+          class="rounded bg-accent px-4 py-2 text-sm font-bold text-on-accent transition-opacity hover:opacity-80"
         >
           Novo post
         </NuxtLink>
         <button
-          class="rounded px-4 py-2 text-sm text-gray-500 transition-colors hover:bg-amber-100"
+          class="rounded px-4 py-2 text-sm text-muted transition-colors hover:bg-hover"
           @click="logout"
         >
           Sair
@@ -64,20 +64,20 @@ async function logout() {
       </div>
     </header>
 
-    <ul class="flex flex-col divide-y divide-amber-200/50 rounded border border-amber-200/50 bg-white/60">
+    <ul class="flex flex-col divide-y divide-line rounded-lg border border-line bg-surface">
       <li v-for="post in posts ?? []" :key="post.id" class="flex flex-wrap items-center gap-3 px-4 py-3">
         <div class="min-w-0 flex-1">
-          <NuxtLink :to="`/admin/posts/${post.id}`" class="block truncate font-bold hover:underline">
+          <NuxtLink :to="`/admin/posts/${post.id}`" class="block truncate font-bold hover:text-accent hover:underline">
             {{ post.title }}
           </NuxtLink>
-          <p class="text-xs text-gray-500">
+          <p class="text-xs text-muted">
             /posts/{{ post.slug }} · {{ formatDate(post.date) }} · {{ post.minRead }} min
           </p>
         </div>
 
         <span
           class="rounded-full px-2 py-0.5 text-xs font-bold"
-          :class="post.draft ? 'bg-amber-100 text-amber-700' : 'bg-green-100 text-green-700'"
+          :class="post.draft ? 'bg-hover text-muted' : 'text-ok'"
         >
           {{ post.draft ? 'Rascunho' : 'Publicado' }}
         </span>
@@ -86,26 +86,26 @@ async function logout() {
           <NuxtLink
             v-if="!post.draft"
             :to="`/posts/${post.slug}`"
-            class="text-amber-800 hover:underline"
+            class="text-accent hover:underline"
             target="_blank"
           >
             Ver
           </NuxtLink>
           <button
             :disabled="toggling === post.id"
-            class="text-gray-600 hover:underline disabled:opacity-50"
+            class="text-muted hover:text-fg hover:underline disabled:opacity-50"
             @click="toggleDraft(post)"
           >
             {{ post.draft ? 'Publicar' : 'Despublicar' }}
           </button>
-          <button class="text-red-600 hover:underline" @click="remove(post)">
+          <button class="text-err hover:underline" @click="remove(post)">
             Excluir
           </button>
         </div>
       </li>
-      <li v-if="!posts?.length" class="px-4 py-6 text-center text-sm text-gray-500">
+      <li v-if="!posts?.length" class="px-4 py-6 text-center text-sm text-muted">
         Nenhum post ainda. Crie o primeiro!
       </li>
     </ul>
-  </main>
+  </div>
 </template>
