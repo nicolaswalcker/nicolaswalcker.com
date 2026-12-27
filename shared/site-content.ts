@@ -62,7 +62,7 @@ export const now: NowEntry[] = [
 // linha de download no pane .config — coloque o arquivo em public/
 export const curriculum = {
   label: 'currículo',
-  href: '/curriculo.pdf',
+  href: '/cv.pdf',
 }
 
 // recreio.md — preencha com os jogos que você gosta
