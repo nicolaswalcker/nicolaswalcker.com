@@ -4,9 +4,9 @@ import { projects } from '#shared/projects'
 import { about, asciiArt, curriculum, games, hobbies, now, system } from '#shared/site-content'
 
 const { data: posts } = await useAsyncData('posts', () => $fetch<PostSummary[]>('/api/posts'))
+const recentPosts = computed(() => (posts.value ?? []).slice(0, 3))
 const { label: jogando, href: jogandoHref, live: jogandoLive } = useNowPlaying()
 const { label: ouvindo, href: ouvindoHref, live: ouvindoLive } = useListening()
-const { list: playlists } = usePlaylists()
 
 const description = 'Site pessoal de Nicolas Walcker, desenvolvedor frontend: projetos, o que anda fazendo e contato.'
 
@@ -148,21 +148,25 @@ defineOgImage('Main.satori')
         </dl>
       </SitePane>
 
-      <SitePane title="playlists/" :meta="`${playlists.length} listas`" class="md:col-span-2">
-        <ul class="flex max-h-32 flex-col gap-2.5 overflow-y-auto pr-1">
-          <li v-for="playlist in playlists" :key="playlist.href">
-            <a
-              :href="playlist.href"
-              target="_blank"
-              rel="noopener"
-              :aria-label="`${playlist.label} no Spotify (abre em nova aba)`"
-              class="inline-flex items-center gap-2 transition-colors hover:text-accent"
-            >
-              <Icon name="tabler:brand-spotify" size="16" class="text-ok" />
-              {{ playlist.label }}
-            </a>
-          </li>
-        </ul>
+      <SitePane title="posts/" :meta="`últimos ${recentPosts.length}`" class="md:col-span-2">
+        <div class="flex flex-col gap-4">
+          <ul class="flex flex-col gap-3">
+            <li v-for="post in recentPosts" :key="post.slug">
+              <NuxtLink :to="`/posts/${post.slug}`" class="group inline-flex items-start gap-2">
+                <Icon name="lucide:file-text" size="15" class="mt-0.5 shrink-0 text-muted" />
+                <span class="flex min-w-0 flex-col">
+                  <span class="font-bold transition-colors group-hover:text-accent group-hover:underline">
+                    {{ post.title }}
+                  </span>
+                  <span class="text-xs text-muted">{{ formatDate(post.date) }} · {{ post.minRead }} min</span>
+                </span>
+              </NuxtLink>
+            </li>
+          </ul>
+          <NuxtLink to="/posts" class="text-xs text-accent transition-colors hover:underline">
+            ls ~/posts →
+          </NuxtLink>
+        </div>
       </SitePane>
 
       <SitePane title="recreio.md" meta="off" class="md:col-span-5">

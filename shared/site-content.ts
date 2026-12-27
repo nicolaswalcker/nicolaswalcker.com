@@ -84,14 +84,3 @@ export const hobbies = [
   'carros',
   'culinária',
 ]
-
-// playlists/ — fallback estático enquanto a api do spotify não estiver autorizada
-// (com autorização, o pane lista suas playlists reais via /api/playlists)
-export interface Playlist {
-  label: string
-  href: string
-}
-
-export const playlists: Playlist[] = [
-  { label: 'minha playlist', href: 'https://open.spotify.com/playlist/' },
-]

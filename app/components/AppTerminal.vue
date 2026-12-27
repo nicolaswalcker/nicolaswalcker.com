@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { PostSummary } from '#shared/types'
 import { projects } from '#shared/projects'
-import { about, games, hobbies, now, playlists, profile, prompt } from '#shared/site-content'
+import { about, games, hobbies, now, profile, prompt } from '#shared/site-content'
 import { socialLinks } from '#shared/social'
 
 const props = defineProps<{ posts?: PostSummary[] }>()
@@ -76,15 +76,6 @@ const files = new Map<string, () => void>([
     },
   ],
   [
-    'playlists.txt',
-    () => {
-      push({
-        type: 'links',
-        links: playlists.map(({ label, href }) => ({ label, href })),
-      })
-    },
-  ],
-  [
     'contato.txt',
     () => social(),
   ],
@@ -114,7 +105,7 @@ function help() {
     { type: 'text', text: '  ls [dir]      lista arquivos e diretórios', tone: 'muted' },
     { type: 'text', text: `  cat <arq>     lê um arquivo (${[
       ...files.keys(),
-    ].join(', ')})`, tone: 'muted' },
+    ].join(', ')}) ou post (posts/<slug>.md)`, tone: 'muted' },
     { type: 'text', text: '  cd <dir>      navega pelo site (posts, projetos, rotina, shell, ~)', tone: 'muted' },
     { type: 'text', text: '  date          data e hora de brasília', tone: 'muted' },
     { type: 'text', text: '  social        meus links', tone: 'muted' },
@@ -142,7 +133,6 @@ function ls(arg: string) {
         { name: 'quem-sou.md', kind: 'file' },
         { name: 'rotina.txt', kind: 'file' },
         { name: 'recreio.md', kind: 'file' },
-        { name: 'playlists.txt', kind: 'file' },
         { name: 'contato.txt', kind: 'file' },
         {
           name: 'posts/',
@@ -196,9 +186,13 @@ function ls(arg: string) {
 
 function cat(arg: string) {
   if (!arg) {
-    push({ type: 'text', text: `uso: cat <arquivo> — tente: ${[
-      ...files.keys(),
-    ].join(', ')}`, tone: 'muted' })
+    push({
+      type: 'text',
+      text: `uso: cat <arquivo|post> — arquivos: ${[
+        ...files.keys(),
+      ].join(', ')} · posts: cat posts/<slug>.md`,
+      tone: 'muted',
+    })
     return
   }
 
@@ -208,7 +202,32 @@ function cat(arg: string) {
     return
   }
 
-  push({ type: 'text', text: `cat: ${arg}: arquivo não encontrado`, tone: 'err' })
+  // posts: aceita <slug>.md e posts/<slug>.md
+  const slug = arg.replace(/^posts\//, '').replace(/\.md$/, '')
+  const post = (props.posts ?? []).find(entry => entry.slug === slug)
+
+  if (post) {
+    push({ type: 'text', text: post.title, tone: 'accent' })
+    push({
+      type: 'text',
+      text: `${formatDate(post.date)} · ${post.minRead} min de leitura`,
+      tone: 'muted',
+    })
+    push({ type: 'text', text: post.description, tone: 'muted' })
+    push({
+      type: 'ls',
+      entries: [
+        { name: 'leia o post completo →', kind: 'file', to: `/posts/${post.slug}` },
+      ],
+    })
+    return
+  }
+
+  push({
+    type: 'text',
+    text: `cat: ${arg}: não encontrado — tente 'ls' ou 'ls posts/'`,
+    tone: 'err',
+  })
 }
 
 // Map (e não objeto literal) para lookup por input do usuário sem herdar protótipo
