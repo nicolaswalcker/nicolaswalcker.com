@@ -132,12 +132,9 @@ const fetchListening = defineEventHandler(async (): Promise<Listening> => {
       resetSpotifyTokenCache()
     // nunca logar err cru — pode carregar o token de autorização
     console.warn('[listening] spotify request failed:', statusCode)
-    return {
-      listening: false,
-      track: null,
-      listenedAt: null,
-      trackUrl: null,
-    }
+    // falha de upstream não é cacheada — joga erro pro swr não guardar um
+    // vazio por 60s (um blip viraria "nada no momento" falso por 1min+)
+    throw createError({ statusCode: 502, statusMessage: 'spotify indisponível' })
   }
 })
 

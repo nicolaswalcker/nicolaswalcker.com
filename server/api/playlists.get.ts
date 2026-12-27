@@ -42,7 +42,9 @@ const fetchPlaylists = defineEventHandler(async (): Promise<Playlists> => {
       resetSpotifyTokenCache()
     // nunca logar err cru — pode carregar o token de autorização
     console.warn('[playlists] spotify request failed:', statusCode)
-    return { playlists: [] }
+    // falha de upstream não é cacheada — joga erro pro swr não guardar um
+    // vazio por 5min (um blip esconderia suas playlists reais)
+    throw createError({ statusCode: 502, statusMessage: 'spotify indisponível' })
   }
 })
 

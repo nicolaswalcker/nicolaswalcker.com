@@ -105,12 +105,9 @@ const fetchNowPlaying = defineEventHandler(async (): Promise<NowPlaying> => {
   catch (err) {
     // nunca logar err cru: a FetchError carrega a request URL com ?key=... no log
     console.warn('[now-playing] steam request failed:', (err as { statusCode?: number }).statusCode)
-    return {
-      playing: false,
-      game: null,
-      playedAt: null,
-      gameUrl: null,
-    }
+    // falha de upstream não é cacheada — joga erro pro swr não guardar um
+    // vazio por 60s (um blip viraria "nada no momento" falso por 1min+)
+    throw createError({ statusCode: 502, statusMessage: 'steam indisponível' })
   }
 })
 
