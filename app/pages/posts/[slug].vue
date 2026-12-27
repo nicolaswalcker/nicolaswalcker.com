@@ -32,25 +32,28 @@ useSeoMeta({
 </script>
 
 <template>
-  <main>
+  <div class="py-10">
     <div
       v-if="post?.draft"
-      class="mb-6 rounded border border-amber-300/50 bg-amber-100/60 px-4 py-2 text-sm"
+      class="mb-6 rounded border border-accent/40 bg-surface px-4 py-2 text-sm text-accent"
     >
       Este post é um rascunho — visível apenas para você.
     </div>
     <header class="flex flex-col gap-4">
-      <h1 class="font-bold text-3xl">
+      <NuxtLink to="/posts" class="w-fit text-xs text-muted transition-colors hover:text-accent">
+        cd ~/posts
+      </NuxtLink>
+      <h1 class="text-3xl font-bold tracking-tight">
         {{ post?.title }}
       </h1>
-      <div class="flex items-center justify-between pb-4">
-        <time class="flex items-center gap-2"><Icon name="lucide:calendar" /> {{ formatDate(post?.date) }}</time>
-        <span class="text-sm text-gray-500">{{ post?.minRead }} min de leitura</span>
+      <div class="flex items-center justify-between border-b border-line pb-4 text-muted">
+        <time :datetime="post?.date" class="flex items-center gap-2"><Icon name="lucide:calendar" /> {{ formatDate(post?.date) }}</time>
+        <span class="text-sm">{{ post?.minRead }} min de leitura</span>
       </div>
     </header>
-    <article class="prose" v-html="post?.html" />
+    <article class="prose mt-6" v-html="post?.html" />
     <footer class="mt-10">
       <LikeButton :slug="post?.slug ?? ''" />
     </footer>
-  </main>
+  </div>
 </template>

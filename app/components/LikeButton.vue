@@ -56,7 +56,7 @@ async function toggle() {
 
 <template>
   <button
-    class="group inline-flex items-center gap-2 rounded-full border border-amber-200/50 bg-white/60 px-4 py-2 transition-all hover:border-amber-400/60 hover:bg-amber-100/60 active:scale-95 disabled:cursor-wait disabled:opacity-60"
+    class="group inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 transition-all hover:border-accent/60 hover:text-accent active:scale-95 disabled:cursor-wait disabled:opacity-60"
     :aria-pressed="liked"
     :disabled="!loaded || pending"
     :aria-label="liked ? 'Remover curtida' : 'Curtir postagem'"
@@ -66,8 +66,8 @@ async function toggle() {
       name="lucide:heart"
       class="transition-all group-hover:scale-110" :class="[
         liked
-          ? 'fill-red-400 text-red-400'
-          : 'text-gray-400 group-hover:text-red-400',
+          ? 'fill-err text-err'
+          : 'text-muted group-hover:text-err',
       ]"
     />
     <span class="min-w-4 text-sm font-bold tabular-nums">

@@ -14,12 +14,12 @@ const back = () => navigateTo('/admin')
 </script>
 
 <template>
-  <main class="not-prose flex flex-col gap-6">
+  <div class="not-prose flex flex-col gap-6 py-10">
     <header class="flex items-center justify-between">
       <h1 class="text-2xl font-bold">
         Editar post
       </h1>
-      <NuxtLink to="/admin" class="text-sm text-gray-500 hover:underline">
+      <NuxtLink to="/admin" class="text-sm text-muted hover:text-fg hover:underline">
         Voltar
       </NuxtLink>
     </header>
@@ -27,11 +27,11 @@ const back = () => navigateTo('/admin')
     <template v-if="post">
       <PostForm :key="post.id" :post="post" @saved="back" />
     </template>
-    <p v-else-if="status === 'pending'" class="text-gray-500">
+    <p v-else-if="status === 'pending'" class="text-muted">
       Carregando...
     </p>
-    <p v-else class="text-red-600">
+    <p v-else class="text-err">
       Post não encontrado.
     </p>
-  </main>
+  </div>
 </template>

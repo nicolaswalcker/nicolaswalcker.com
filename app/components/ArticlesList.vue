@@ -5,25 +5,34 @@ defineProps<{ posts: PostSummary[] }>()
 </script>
 
 <template>
-  <section class="not-prose">
+  <section>
     <template v-if="posts.length">
-      <ul>
-        <li
-          v-for="post in posts"
-          :key="post.slug"
-          class="border-b border-b-gray-300 transition-colors last:border-none hover:bg-amber-100/30"
-        >
-          <NuxtLink class="flex w-full justify-between gap-2 px-2 py-3" :to="`/posts/${post.slug}`">
-            <h3 class="flex-1 truncate text-nowrap">
-              {{ post.title }}
-            </h3>
-            <time>{{ formatDate(post.date) }}</time>
+      <ul class="divide-y divide-line">
+        <li v-for="post in posts" :key="post.slug">
+          <NuxtLink
+            class="group grid gap-1 py-5 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-6"
+            :to="`/posts/${post.slug}`"
+          >
+            <div class="flex shrink-0 items-baseline gap-3 text-xs text-muted sm:flex-col sm:gap-1">
+              <time :datetime="post.date" class="tabular-nums">{{ formatDate(post.date) }}</time>
+              <span>{{ post.minRead }} min de leitura</span>
+            </div>
+            <div class="flex min-w-0 flex-col gap-1">
+              <h2 class="font-bold transition-colors group-hover:text-accent group-hover:underline">
+                {{ post.title }}
+              </h2>
+              <p class="text-sm text-muted">
+                {{ post.description }}
+              </p>
+            </div>
           </NuxtLink>
         </li>
       </ul>
     </template>
     <template v-else>
-      <p>Nenhum artigo encontrado</p>
+      <p class="text-muted">
+        Nenhum artigo encontrado
+      </p>
     </template>
   </section>
 </template>
