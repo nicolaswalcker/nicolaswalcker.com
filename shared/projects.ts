@@ -18,7 +18,7 @@ export const projects: Project[] = [
     name: 'alugai',
     description: 'Marketplace de moradias estudantis',
     year: 2025,
-    url: 'https://appalugai.com',
+    url: 'https://appalugai.com.br/',
   },
   {
     category: 'site',
